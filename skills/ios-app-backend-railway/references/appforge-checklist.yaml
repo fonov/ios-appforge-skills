@@ -1,0 +1,53 @@
+version: 1
+skill: ios-app-backend-railway
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+    - PASS
+    - SKIPPED
+    - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+    - path: contracts.backend
+      exists: true
+checklist:
+  - id: BACKEND-SOURCE
+    text: FastAPI backend, migrations, and local test harness exist
+    severity: required
+  - id: BACKEND-CONTRACT
+    text: OpenAPI and iOS public contracts are aligned
+    severity: required
+  - id: BACKEND-ECONOMICS
+    text: Entitlements, quota accounting, idempotency, and provider cost ceilings are server-enforced
+    severity: required
+  - id: BACKEND-RAILWAY
+    text: Railway migration, health, and idempotent deploy artifacts exist
+    severity: required
+checks:
+  - id: BACKEND-SOURCE
+    type: file_glob
+    glob: backend/src/**/*.py
+    on_missing: FIX_REQUIRED
+  - id: BACKEND-MIGRATIONS
+    type: file_glob
+    glob: backend/migrations/versions/*.py
+    on_missing: FIX_REQUIRED
+  - id: BACKEND-OPENAPI
+    type: file_glob
+    glob: backend/openapi/*.json
+    on_missing: FIX_REQUIRED
+  - id: BACKEND-RAILWAY
+    type: file_exists
+    path: backend/railway.toml
+    on_missing: FIX_REQUIRED
+evidence_files:
+  - backend
+  - backend/railway.toml
+  - docs/app_manifest.yaml
+  - reports/appforge-gates
+bypass_allowed_reasons:
+  - app has no backend by design
+  - external Railway deployment is deferred but local gates pass

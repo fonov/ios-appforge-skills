@@ -1,0 +1,48 @@
+version: 1
+skill: ios-app-blueprint-lite
+stage: BLUEPRINT_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+    - PASS
+    - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+  - id: BLUEPRINT-MD
+    text: Human-readable blueprint exists
+    severity: required
+  - id: BLUEPRINT-CONTRACT
+    text: v5 unified contract, visual research, three distinct directions, and explicit direction approval exist
+    severity: required
+  - id: BLUEPRINT-GOLDEN
+    text: exactly one Golden Path is defined
+    severity: required
+  - id: BLUEPRINT-GATE
+    text: blueprint gate report exists
+    severity: required
+checks:
+  - id: BLUEPRINT-MD
+    type: file_exists
+    path: docs/app_blueprint.md
+    on_missing: FIX_REQUIRED
+  - id: BLUEPRINT-CONTRACT
+    type: file_exists
+    path: docs/app_blueprint_contract.yaml
+    on_missing: FIX_REQUIRED
+  - id: BLUEPRINT-GOLDEN
+    type: file_exists
+    path: docs/golden_path.yaml
+    on_missing: FIX_REQUIRED
+  - id: BLUEPRINT-GATE
+    type: file_exists
+    path: docs/blueprint_gate_report.json
+    on_missing: FIX_REQUIRED
+evidence_files:
+  - docs/app_blueprint.md
+  - docs/app_blueprint_contract.yaml
+  - docs/golden_path.yaml
+  - docs/blueprint_gate_report.json
+bypass_allowed_reasons: []

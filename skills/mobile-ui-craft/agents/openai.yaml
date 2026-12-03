@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mobile UI Craft"
+  short_description: "Craft tactile mobile motion, gestures, and UI polish"
+  default_prompt: "Use $mobile-ui-craft to polish interactions, motion, and gestures."
+
+policy:
+  allow_implicit_invocation: true

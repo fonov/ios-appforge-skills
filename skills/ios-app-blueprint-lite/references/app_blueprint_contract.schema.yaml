@@ -1,0 +1,122 @@
+schema_version: 5
+required_top_level_keys:
+  - schema_version
+  - blueprint
+  - app
+  - product
+  - monetization
+  - legal
+  - navigation
+  - screens
+  - design
+  - assets
+  - capabilities
+  - golden_path
+  - approval_gates
+  - delivery
+monetization_modes:
+  - free_no_iap
+  - paid_upfront
+  - freemium_subscription
+  - freemium_non_consumable
+  - consumable_iap
+golden_path:
+  count: 1
+  id: main_user_value
+  required_before: TESTFLIGHT_READY
+design:
+  required_keys:
+    - status
+    - visual_research
+    - directions
+    - selected_direction
+    - identity
+    - palette
+    - typography
+    - spacing
+    - surfaces
+    - ui_kit
+    - generic_risk
+    - visual_iterations
+    - motion
+    - interactions
+    - navigation
+    - accessibility
+    - verification
+  visual_research_required_keys:
+    - status
+    - sources
+    - category_patterns
+    - non_copy_boundaries
+  direction_count: 3
+  direction_required_keys:
+    - id
+    - name
+    - principles
+    - typography
+    - palette
+    - geometry
+    - components
+    - navigation
+    - imagery
+    - motion
+    - key_screens
+  selected_direction_required_keys:
+    - id
+    - approved_by_user
+    - approved_at
+    - rationale
+  component_strategies:
+    - native
+    - custom
+    - existing
+    - componentskit
+  minimum_key_screen_iterations: 2
+  palette:
+    appearances: [light, dark]
+    required_semantic_tokens:
+      - background
+      - onBackground
+      - surface
+      - onSurface
+      - surfaceElevated
+      - primary
+      - onPrimary
+      - secondary
+      - onSecondary
+      - error
+      - onError
+      - outline
+      - textPrimary
+      - textSecondary
+  accessibility:
+    required_rules:
+      - dynamic_type
+      - contrast
+      - voiceover
+      - reduce_motion
+      - minimum_touch_target
+      - safe_areas
+      - overflow
+screens:
+  required_keys:
+    - id
+    - route
+    - accessibility_ids
+    - design_acceptance
+  design_acceptance_required_keys:
+    - hierarchy
+    - component_roles
+    - states
+    - interactions
+    - navigation_destinations
+    - accessibility_ids
+    - safe_area
+    - overflow
+    - visual_evidence
+delivery:
+  secrets_source: environment_only
+  telegram_tags:
+    ios: ["#ios", "#app_<slug>"]
+    backend: ["#backend", "#railway", "#app_<slug>"]
+  testflight_mode: durable_background_queue

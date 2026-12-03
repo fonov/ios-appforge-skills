@@ -1,0 +1,44 @@
+version: 1
+skill: ios-app-preview-video
+stage: APP_STORE_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: app_preview.scenarios
+    exists: true
+checklist:
+- id: VID-SCENARIOS
+  text: Preview scenarios are approved before recording
+  severity: required
+- id: VID-ROUTES
+  text: XCUITest/demo routes are stable
+  severity: required
+- id: VID-EXPORT
+  text: Captioned preview videos meet Apple constraints when requested
+  severity: required
+checks:
+- id: VID-SCENARIOS
+  type: file_exists
+  path: docs/app_preview_scenarios.yaml
+  on_missing: FIX_REQUIRED
+- id: VID-TESTS
+  type: file_glob
+  glob: Modules/PreviewUITests/Sources/**/*.swift
+  on_missing: FIX_REQUIRED
+- id: VID-OUTPUT
+  type: file_glob
+  glob: fastlane/app-previews/**/*.*
+  optional: true
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_preview_scenarios.yaml
+- fastlane/app-previews
+bypass_allowed_reasons:
+- App Preview videos are out of scope for this release

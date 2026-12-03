@@ -1,0 +1,33 @@
+name: Validate Skills Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills, privacy denylist, links, and syntax
+        run: python3 scripts/validate_repo.py
+
+      - name: Install OCR dependency (tesseract-ocr)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr
+
+      - name: Run bundled skill unit tests
+        run: |
+          python3 -m pip install --quiet pyyaml pillow
+          python3 -m unittest discover -s skills/ios-app-ui-polish/tests -v
+
+      - name: Check installer syntax
+        run: bash -n install.sh

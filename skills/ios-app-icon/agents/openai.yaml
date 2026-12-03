@@ -1,0 +1,7 @@
+interface:
+  display_name: "iOS App Icon"
+  short_description: "Generate and install iOS app icons"
+  default_prompt: "Use $ios-app-icon to generate and install an App Store-ready icon for this iOS app."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+No account or demo login is required unless the app-specific release notes say otherwise.
+
+Replace this default with app-specific App Review notes before upload. The final notes must explain where the subscription or paywall is reachable, how Restore Purchases can be tested, what Pro unlocks, which permissions are requested, and whether data is local-only or uses Apple/system services.
+
+Privacy: https://yourdomain.com/privacy
+Terms: https://yourdomain.com/terms
+Support: support@yourdomain.com

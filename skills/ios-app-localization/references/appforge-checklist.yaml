@@ -1,0 +1,40 @@
+version: 1
+skill: ios-app-localization
+stage: LOCALIZED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: locales
+    exists: true
+checklist:
+- id: LOC-SCOPE
+  text: Supported locales are declared
+  severity: required
+- id: LOC-STRINGS
+  text: User-facing strings are present for each supported locale
+  severity: required
+- id: LOC-STOREKIT
+  text: StoreKit and App Store metadata localization is covered when applicable
+  severity: recommended
+checks:
+- id: LOC-STRINGS
+  type: file_glob
+  glob: '**/*.lproj/**/*.strings'
+  on_missing: FIX_REQUIRED
+- id: LOC-METADATA
+  type: file_glob
+  glob: fastlane/metadata/*/name.txt
+  optional: true
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_manifest.yaml
+- fastlane/metadata
+bypass_allowed_reasons:
+- single-locale app by design

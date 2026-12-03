@@ -1,0 +1,39 @@
+version: 1
+skill: ios-app-retarget
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: retarget.source_app
+    exists: true
+checklist:
+- id: RETARGET-PLAN
+  text: Retarget plan defines the new domain and preserved app shape
+  severity: required
+- id: RETARGET-MANIFEST
+  text: Manifest no longer contains source-domain product identity
+  severity: required
+- id: RETARGET-EVIDENCE
+  text: Feature matrix records retargeted flows
+  severity: required
+checks:
+- id: RETARGET-PLAN
+  type: file_exists
+  path: docs/retarget_plan.md
+  on_missing: FIX_REQUIRED
+- id: RETARGET-FEATURES
+  type: file_exists
+  path: docs/feature_matrix.yaml
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/retarget_plan.md
+- docs/feature_matrix.yaml
+bypass_allowed_reasons:
+- not a retargeting project

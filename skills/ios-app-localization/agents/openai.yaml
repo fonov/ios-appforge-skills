@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Localization"
+  short_description: "Localize iOS apps across stores"
+  default_prompt: "Use $ios-app-localization to prepare localized app metadata, screenshots, and StoreKit copy for these target markets."

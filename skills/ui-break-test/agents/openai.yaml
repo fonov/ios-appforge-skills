@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Break Test"
+  short_description: "Stress-test mobile layouts with adversarial UI fixtures"
+  default_prompt: "Use $ui-break-test to stress-test this layout with adversarial data."
+
+policy:
+  allow_implicit_invocation: true

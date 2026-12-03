@@ -1,0 +1,57 @@
+version: 1
+skill: ios-app-release-new-version
+stage: RELEASED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: true
+  allowed_statuses:
+  - PASS
+  - BYPASSED
+  - PASS_WITH_USER_OWNED_SCREENSHOTS
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: VER-READINESS
+  text: release_readiness_report.md exists and records version build state and release
+    type
+  severity: required
+- id: VER-FASTLANE
+  text: Fastlane release_version lane exists
+  severity: required
+- id: VER-WHATS-NEW
+  text: Localized release_notes.txt exist for App Store locales
+  severity: required
+- id: VER-APPROVAL
+  text: External App Store Connect mutations remain approval-gated
+  severity: required
+- id: VER-METADATA-LEGAL
+  text: App Store descriptions include functional Terms of Use and Privacy Policy links, subscription disclosures, and HTTP 200 support URLs
+  severity: required
+- id: VER-ASC-LOCALES
+  text: ASC version localizations cover every local fastlane/metadata locale before submit (metadata sync is mandatory, not Whats-New-only)
+  severity: required
+checks:
+- id: VER-READINESS
+  type: file_exists
+  path: docs/release_readiness_report.md
+  on_missing: FIX_REQUIRED
+- id: VER-FASTLANE
+  type: command
+  run: ruby -e 'text=File.read("fastlane/Fastfile"); abort("missing release_version
+    lane") unless text.match?(/lane\s+:release_version\b/); puts "release_version
+    lane present"'
+  on_missing: FIX_REQUIRED
+- id: VER-WHATS-NEW
+  type: file_glob
+  glob: fastlane/metadata/*/release_notes.txt
+  on_missing: FIX_REQUIRED
+- id: VER-METADATA-LEGAL
+  type: app_store_metadata_policy
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/release_readiness_report.md
+- fastlane/Fastfile
+- fastlane/metadata
+bypass_allowed_reasons:
+- release is intentionally deferred

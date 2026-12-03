@@ -1,0 +1,39 @@
+version: 1
+skill: ios-app-screenshot-generator
+stage: APP_STORE_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: true
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+  - USER_OWNED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: SSG-ARTWORK
+  text: Final polished iPhone screenshots exist under fastlane/app-store-artwork
+  severity: required
+- id: SSG-SIZE
+  text: Screenshots use App Store-ready dimensions
+  severity: required
+- id: SSG-REVIEW
+  text: Subscription review screenshots are kept separate from product-page art
+  severity: required
+checks:
+- id: SSG-PNG
+  type: file_glob
+  glob: fastlane/app-store-artwork/**/*.png
+  on_missing: FIX_REQUIRED
+- id: SSG-QA
+  type: command
+  run: 'python3 <path-to-ios-app-ui-polish>/scripts/screenshot_static_qa.py --screenshots-dir
+    docs/qa --output-report <report_json> --app-repo <app_root> --allow-any-size --design-lint'
+  optional: true
+  on_missing: FIX_REQUIRED
+evidence_files:
+- fastlane/app-store-artwork
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

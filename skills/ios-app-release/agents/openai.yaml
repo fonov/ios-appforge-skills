@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Release"
+  short_description: "Route iOS release work to new-app or new-version"
+  default_prompt: "Use $ios-app-release to decide between first App Store Connect setup and shipping a new version, or for shared release diagnostics."

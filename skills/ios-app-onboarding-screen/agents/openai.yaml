@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Onboarding Screen"
+  short_description: "Build contract-driven SwiftUI onboarding"
+  default_prompt: "Use $ios-app-onboarding-screen to implement the approved AppForge v5 selected visual direction and onboarding design_acceptance, then complete accessibility, navigation, state, screenshot, critique, and improvement verification."

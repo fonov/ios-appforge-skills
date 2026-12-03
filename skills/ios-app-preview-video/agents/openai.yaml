@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Preview Video"
+  short_description: "Generate automated App Store Preview videos"
+  default_prompt: "Use $ios-app-preview-video to record XCUITest-driven simulator preview videos, burn localized captions, export to Fastlane app-previews, and validate Apple constraints."

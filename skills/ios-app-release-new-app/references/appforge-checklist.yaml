@@ -1,0 +1,83 @@
+version: 1
+skill: ios-app-release-new-app
+stage: RELEASED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: true
+  allowed_statuses:
+  - PASS
+  - BYPASSED
+  - PASS_WITH_USER_OWNED_SCREENSHOTS
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: REL-READINESS
+  text: release_readiness_report.md exists and is current
+  severity: required
+- id: REL-FASTLANE
+  text: Fastlane lanes and metadata are ready
+  severity: required
+- id: REL-INTERNAL-TESTFLIGHT
+  text: Internal TestFlight group has testers and an assigned VALID build
+  severity: required
+- id: REL-ARTWORK
+  text: Final App Store artwork exists
+  severity: required
+- id: REL-APPROVAL
+  text: External App Store Connect mutations remain approval-gated
+  severity: required
+- id: REL-METADATA-LEGAL
+  text: App Store descriptions include the app-owned functional Terms/EULA URL and
+    subscription disclosure when subscriptions are present
+  severity: required
+- id: REL-ASC-LOCALES
+  text: ASC App Info and version localizations cover every local fastlane/metadata locale before submit
+  severity: required
+- id: REL-VISION-PRO-OFF
+  text: Apple Vision Pro compatible-app availability is disabled and read back unless
+    explicitly requested
+  severity: required
+checks:
+- id: REL-READINESS
+  type: file_exists
+  path: docs/release_readiness_report.md
+  on_missing: FIX_REQUIRED
+- id: REL-FASTLANE
+  type: file_exists
+  path: fastlane/Fastfile
+  on_missing: FIX_REQUIRED
+- id: REL-INTERNAL-TESTFLIGHT
+  type: command
+  run: ruby -rjson -e 's=JSON.parse(File.read("fastlane/internal-testflight-summary.json"));
+    abort("missing internal group") unless s.dig("internal_group", "id"); abort("internal
+    group does not access all builds") unless s.dig("internal_group", "has_access_to_all_builds")
+    == true; abort("no internal testers") unless s.fetch("group_testers", 0).to_i
+    > 0; b=s["assigned_build"]; abort("missing assigned build") unless b; abort("assigned
+    build is not VALID") unless b["processing_state"] == "VALID"; abort("assigned
+    build is not visible to group") unless Array(s["group_visible_builds"]).any? {
+    |item| item["id"] == b["id"] || item["build"] == b["version"] }; puts "internal
+    TestFlight ready"'
+  on_missing: FIX_REQUIRED
+- id: REL-ARTWORK
+  type: file_glob
+  glob: fastlane/app-store-artwork/**/*.png
+  on_missing: FIX_REQUIRED
+- id: REL-METADATA-LEGAL
+  type: app_store_metadata_policy
+  on_missing: FIX_REQUIRED
+- id: REL-VISION-PRO-OFF
+  type: command
+  run: ruby -e 'text=File.read("docs/release_readiness_report.md"); ok=text.match?(/apple_vision_pro_compatible_availability:\s*(disabled|off|false)/i)
+    || text.match?(/Apple Vision Pro compatible-app availability[^\n]*(disabled|off)/i);
+    abort("Apple Vision Pro compatible-app availability not proven disabled") unless
+    ok; puts "Apple Vision Pro compatible-app availability disabled"'
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/release_readiness_report.md
+- fastlane/Fastfile
+- fastlane/internal-testflight-summary.json
+- fastlane/app-store-artwork
+- fastlane/metadata
+bypass_allowed_reasons:
+- release is intentionally deferred

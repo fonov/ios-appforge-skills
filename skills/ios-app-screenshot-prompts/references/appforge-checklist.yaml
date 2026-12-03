@@ -1,0 +1,37 @@
+version: 1
+skill: ios-app-screenshot-prompts
+stage: APP_STORE_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: true
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+  - USER_OWNED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: SSP-SOURCE
+  text: Prompt pack is based on real UI or representative screenshots
+  severity: required
+- id: SSP-LOCALIZED
+  text: Prompts cover supported locales when needed
+  severity: required
+- id: SSP-CLAIMS
+  text: Marketing claims match implemented features
+  severity: required
+checks:
+- id: SSP-DOC
+  type: file_glob
+  glob: docs/**/*screenshot*prompt*.md
+  on_missing: FIX_REQUIRED
+- id: SSP-MANIFEST
+  type: file_exists
+  path: docs/app_manifest.yaml
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_manifest.yaml
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

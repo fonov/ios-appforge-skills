@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Screenshot Generator"
+  short_description: "Generate App Store screenshots with gpt-image-2"
+  default_prompt: "Use $ios-app-screenshot-generator to create prompts, generate localized App Store screenshots with gpt-image-2, and validate Fastlane-ready PNGs."

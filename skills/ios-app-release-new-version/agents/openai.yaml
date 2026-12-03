@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Release New Version"
+  short_description: "Ship a new App Store version for an existing app"
+  default_prompt: "Use $ios-app-release-new-version to bump, build, smoke-test, upload, and submit a new App Store version."

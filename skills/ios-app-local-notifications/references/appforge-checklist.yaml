@@ -1,0 +1,38 @@
+version: 1
+skill: ios-app-local-notifications
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: contracts.notifications
+    exists: true
+checklist:
+- id: NOTIF-PLAN
+  text: Notification plan defines timing, categories, or reminders
+  severity: required
+- id: NOTIF-SOURCE
+  text: Notification coordinator source exists
+  severity: required
+- id: NOTIF-COPY
+  text: Notification copy and permission timing are localized when needed
+  severity: required
+checks:
+- id: NOTIF-PLAN
+  type: file_exists
+  path: docs/notification_plan.yaml
+  on_missing: FIX_REQUIRED
+- id: NOTIF-SOURCE
+  type: file_glob
+  glob: Modules/**/Sources/**/*Notification*.swift
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/notification_plan.yaml
+bypass_allowed_reasons:
+- app has no notification loop by design

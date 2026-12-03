@@ -1,0 +1,36 @@
+version: 1
+skill: ios-app-icon
+stage: MANIFEST_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: ICON-BRIEF
+  text: Icon direction matches product identity and theme
+  severity: required
+- id: ICON-ASSET
+  text: AppIcon asset catalog exists
+  severity: required
+- id: ICON-VALIDATED
+  text: Installed icon was checked in project assets
+  severity: required
+checks:
+- id: ICON-ASSET
+  type: file_glob
+  glob: '**/Assets.xcassets/AppIcon.appiconset/Contents.json'
+  on_missing: FIX_REQUIRED
+- id: ICON-MANIFEST
+  type: file_exists
+  path: docs/app_manifest.yaml
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_manifest.yaml
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

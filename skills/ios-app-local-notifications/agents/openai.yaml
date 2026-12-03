@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Local Notifications"
+  short_description: "Add local reminder notifications"
+  default_prompt: "Use $ios-app-local-notifications to add local notification permission timing, recurring reminders, localization, and dev test hooks."

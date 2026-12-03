@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Review Fix"
+  short_description: "Fix App Store Review rejections"
+  default_prompt: "Use $ios-app-review-fix to diagnose the latest App Store Review rejection, plan the fix, refresh Fastlane session if needed, and resubmit after approval."

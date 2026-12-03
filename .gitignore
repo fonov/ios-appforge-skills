@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+*.iml
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+build/
+.venv/
+venv/

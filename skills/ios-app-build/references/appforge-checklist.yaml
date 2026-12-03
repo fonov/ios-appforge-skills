@@ -1,0 +1,59 @@
+version: 1
+skill: ios-app-build
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: BUILD-PROJECT
+  text: Tuist/Xcode project skeleton exists
+  severity: required
+- id: BUILD-APP
+  text: SwiftUI app source exists
+  severity: required
+- id: BUILD-DESIGN
+  text: Schema v5 selected direction, app-owned UI kit, and per-screen design_acceptance
+    are implemented
+  severity: required
+- id: BUILD-FASTLANE
+  text: Fastlane release scaffold exists
+  severity: recommended
+- id: BUILD-ARTIFACTS
+  text: Stage status and feature matrix reflect implemented features
+  severity: required
+checks:
+- id: BUILD-PROJECT
+  type: file_exists
+  path: Project.swift
+  on_missing: FIX_REQUIRED
+- id: BUILD-APP
+  type: file_glob
+  glob: Modules/App/Sources/**/*.swift
+  on_missing: FIX_REQUIRED
+- id: BUILD-FASTLANE
+  type: file_exists
+  path: fastlane/Fastfile
+  on_missing: FIX_REQUIRED
+- id: BUILD-THEME
+  type: command
+  run: '{python} scripts/appforge.py theme check --app {app_root} --strict'
+  on_missing: FIX_REQUIRED
+- id: BUILD-LINT
+  type: command
+  run: '{python} scripts/appforge.py lint static --app {app_root} --strict'
+  on_missing: FIX_REQUIRED
+evidence_files:
+- Project.swift
+- docs/feature_matrix.yaml
+- docs/stage_status.yaml
+- docs/app_blueprint_contract.yaml
+- docs/theme-tokens.json
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

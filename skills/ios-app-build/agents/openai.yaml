@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Build"
+  short_description: "Build SwiftUI apps from v5 contracts"
+  default_prompt: "Use $ios-app-build to implement the approved AppForge v5 product contract only after visual research, three distinct directions, and explicit direction approval; preserve the app-owned UI kit and rigorous platform verification."

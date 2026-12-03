@@ -1,0 +1,43 @@
+version: 1
+skill: ios-app-forge
+stage: RESEARCHED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: FORGE-DOSSIER
+  text: Research dossier or source brief exists
+  severity: required
+- id: FORGE-MANIFEST
+  text: Initial app_manifest.yaml captures product direction
+  severity: required
+- id: FORGE-STATUS
+  text: stage_status.yaml records research completion and next action
+  severity: required
+- id: FORGE-DESIGN-INPUTS
+  text: Research captures app-specific design and evidence signals without imposing
+    a universal look
+  severity: required
+checks:
+- id: FORGE-MANIFEST
+  type: file_exists
+  path: docs/app_manifest.yaml
+  on_missing: FIX_REQUIRED
+- id: FORGE-STATUS
+  type: file_exists
+  path: docs/stage_status.yaml
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/source_appstore_app.yaml
+- docs/appforge_start.md
+- docs/app_manifest.yaml
+- docs/stage_status.yaml
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

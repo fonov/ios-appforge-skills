@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Subscription Setup"
+  short_description: "Set up App Store Connect subscriptions with Fastlane."
+  default_prompt: "Set up Fastlane subscription automation for this iOS app."

@@ -1,0 +1,38 @@
+version: 1
+skill: ios-app-growth-review-prompt
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: contracts.monetization
+    exists: true
+checklist:
+- id: REVIEW-TRIGGER
+  text: Meaningful action trigger is documented
+  severity: required
+- id: REVIEW-COOLDOWN
+  text: Cooldown and support fallback are implemented
+  severity: required
+- id: REVIEW-LOCALIZED
+  text: Prompt/support strings are localized when needed
+  severity: recommended
+checks:
+- id: REVIEW-GROWTH
+  type: file_exists
+  path: docs/growth_hooks.yaml
+  on_missing: FIX_REQUIRED
+- id: REVIEW-SOURCE
+  type: file_glob
+  glob: Modules/**/Sources/**/*ReviewPrompt*.swift
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/growth_hooks.yaml
+bypass_allowed_reasons:
+- app has no meaningful review prompt trigger yet

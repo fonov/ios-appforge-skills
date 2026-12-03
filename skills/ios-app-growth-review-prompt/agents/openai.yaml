@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Growth Review Prompt"
+  short_description: "Add reusable rating and feedback prompts"
+  default_prompt: "Use $ios-app-growth-review-prompt to add a cooldown-gated StoreKit review and feedback prompt after meaningful app actions."

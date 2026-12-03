@@ -1,0 +1,40 @@
+version: 1
+skill: ios-app-onboarding-screen
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: ONB-CONTRACT
+  text: Onboarding topology and component roles match approved design_acceptance
+  severity: required
+- id: ONB-ACCESSIBILITY
+  text: Dynamic Type, VoiceOver, Reduce Motion, contrast, and touch targets pass
+  severity: required
+- id: ONB-STATE-NAV
+  text: Required states, safe areas, overflow, and navigation destinations pass
+  severity: required
+checks:
+- id: ONB-SOURCE
+  type: file_glob
+  glob: Modules/App/Sources/**/*.swift
+  on_missing: FIX_REQUIRED
+- id: ONB-SCREENSHOT-QA
+  type: command
+  run: 'python3 <path-to-ios-app-ui-polish>/scripts/screenshot_static_qa.py --screenshots-dir
+    screenshots/qa --output-report <report_json> --app-repo <app_root> --allow-any-size'
+  optional: true
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_manifest.yaml
+- docs/qa/smoke
+- screenshots/qa
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

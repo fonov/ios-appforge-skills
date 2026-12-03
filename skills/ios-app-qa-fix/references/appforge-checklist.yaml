@@ -1,0 +1,43 @@
+version: 1
+skill: ios-app-qa-fix
+stage: QA_VERIFIED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: true
+  allowed_statuses:
+    - PASS
+    - SKIPPED
+    - BYPASSED
+    - USER_OWNED
+applicability:
+  always: false
+  manifest_conditions: []
+checklist:
+  - id: QA-QUEUE
+    text: Structured QA queue exists
+    severity: required
+  - id: QA-REPORT
+    text: QA fix report exists
+    severity: required
+  - id: QA-GATE
+    text: QA gate report exists
+    severity: required
+checks:
+  - id: QA-QUEUE
+    type: file_glob
+    glob: qa_reviews/*/review.yaml
+    on_missing: FIX_REQUIRED
+  - id: QA-REPORT
+    type: file_exists
+    path: docs/qa_fix_report.md
+    on_missing: FIX_REQUIRED
+  - id: QA-GATE
+    type: file_glob
+    glob: reports/appforge-gates/qa-fix-*.json
+    on_missing: FIX_REQUIRED
+evidence_files:
+  - qa_reviews
+  - docs/qa_fix_report.md
+  - reports/appforge-gates
+bypass_allowed_reasons:
+  - no TestFlight QA feedback exists yet

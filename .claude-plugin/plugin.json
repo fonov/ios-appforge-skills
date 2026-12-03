@@ -1,0 +1,22 @@
+{
+  "name": "ios-appforge",
+  "version": "1.0.0",
+  "description": "27 self-contained AI agent skills for building, polishing, testing, and shipping native SwiftUI iOS apps to the App Store.",
+  "author": {
+    "name": "Sergei Fonov",
+    "url": "https://fonovapplab.com"
+  },
+  "homepage": "https://github.com/fonov/ios-appforge-skills",
+  "repository": "https://github.com/fonov/ios-appforge-skills",
+  "license": "MIT",
+  "keywords": [
+    "ios",
+    "swiftui",
+    "app-store",
+    "fastlane",
+    "tuist",
+    "storekit",
+    "xcode",
+    "agent-skills"
+  ]
+}

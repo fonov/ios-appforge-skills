@@ -1,0 +1,57 @@
+version: 1
+skill: ios-app-paywall-screen
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: contracts.monetization
+    exists: true
+checklist:
+- id: PAY-STOREKIT
+  text: Paywall is backed by StoreKit products and restore/legal actions
+  severity: required
+- id: PAY-COPY
+  text: Offer, trial, and value copy match configured in-app monetization
+  severity: required
+- id: PAY-DESIGN
+  text: Paywall follows design_acceptance without a mandatory card/footer topology
+  severity: required
+- id: PAY-SAFEAREA
+  text: Purchase/legal actions, safe areas, accessibility, states, and navigation
+    pass
+  severity: required
+- id: PAY-LEGAL-DOMAIN
+  text: Paywall and settings legal links use configured production Privacy Policy and Terms of Use URLs (never invented or placeholder domains)
+  severity: required
+checks:
+- id: PAY-SOURCE
+  type: file_glob
+  glob: '**/*.swift'
+  on_missing: FIX_REQUIRED
+- id: PAY-STOREKIT
+  type: file_glob
+  glob: '**/*.storekit'
+  on_missing: FIX_REQUIRED
+- id: PAY-LEGAL-DOMAIN
+  type: paywall_legal_domain_policy
+  on_missing: FIX_REQUIRED
+- id: PAY-SCREENSHOT-QA
+  type: command
+  run: 'python3 <path-to-ios-app-ui-polish>/scripts/screenshot_static_qa.py --screenshots-dir
+    screenshots/qa --output-report <report_json> --app-repo <app_root> --allow-any-size'
+  optional: true
+  on_missing: FIX_REQUIRED
+evidence_files:
+- StoreKit
+- docs/app_manifest.yaml
+- fastlane/subscription-review.png
+bypass_allowed_reasons:
+- app has no paywall by design
+- paid-upfront app does not use in-app monetization

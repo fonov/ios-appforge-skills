@@ -1,0 +1,49 @@
+version: 1
+skill: ios-app-subscription-setup
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: contracts.monetization
+    exists: true
+checklist:
+- id: SUB-PRODUCTS
+  text: Auto-renewable subscription product ids and StoreKit config are defined
+  severity: required
+- id: SUB-FASTLANE
+  text: Fastlane subscription setup lane or setup notes exist
+  severity: required
+- id: SUB-REVIEW
+  text: Subscription review screenshot/note path is captured
+  severity: required
+- id: SUB-METADATA-LEGAL
+  text: App Store descriptions disclose auto-renewable subscription terms and include
+    the app-owned Terms/EULA URL
+  severity: required
+checks:
+- id: SUB-STOREKIT
+  type: file_glob
+  glob: StoreKit/*.storekit
+  on_missing: FIX_REQUIRED
+- id: SUB-FASTLANE
+  type: file_exists
+  path: fastlane/Fastfile
+  on_missing: FIX_REQUIRED
+- id: SUB-METADATA-LEGAL
+  type: app_store_metadata_policy
+  on_missing: FIX_REQUIRED
+evidence_files:
+- StoreKit
+- fastlane/Fastfile
+- fastlane/metadata
+- docs/app_manifest.yaml
+bypass_allowed_reasons:
+- app does not use subscriptions
+- subscription setup is blocked by external App Store Connect state

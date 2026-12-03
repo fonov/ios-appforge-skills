@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Release New App"
+  short_description: "First App Store Connect page and release"
+  default_prompt: "Use $ios-app-release-new-app to create an App Store Connect page and ship the first release of an iOS app."

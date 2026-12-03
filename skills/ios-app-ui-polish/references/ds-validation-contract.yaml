@@ -1,0 +1,107 @@
+# Machine-readable DS validation contract for ios-app-ui-polish gate.
+# Source priority: this baseline -> APP_FORGE_CONFIG.json ui_polish -> --profile file.
+
+version: 2
+strictness_profiles:
+  standard:
+    promote_soft_to_hard: []
+  strict:
+    promote_soft_to_hard:
+      - DS-INSET-SKIP
+      - DS-MANIFEST-MISSING
+
+rules:
+  DS-DESIGN-CONTRACT:
+    description: Schema v5 app-specific design contract and selected direction are available to strict visual gates
+    default_severity: hard
+
+  DS-DESIGN-PALETTE:
+    description: Dominant semantic screenshot colors use the approved screen palette unless media colors are explicitly allowed
+    default_severity: hard
+    parameters:
+      color_distance_tolerance: 72
+      dominant_color_minimum_ratio: 0.04
+
+  DS-SIZE:
+    description: Screenshot dimensions match expected simulator size
+    default_severity: hard
+    parameters:
+      expected_width: 1242
+      expected_height: 2688
+
+  DS-ALPHA:
+    description: PNG screenshots must not have alpha channel
+    default_severity: hard
+
+  DS-INSET:
+    description: Detected surfaces follow the screen contract's safe-area and inset behavior
+    default_severity: hard
+    parameters:
+      tolerance_px: 10
+      min_surfaces: 2
+
+  DS-INSET-SKIP:
+    description: Inset audit skipped because not enough detectable surfaces
+    default_severity: soft
+
+  DS-REQ-TEXT:
+    description: Required OCR text is visible on screen
+    default_severity: hard
+    ocr_unavailable_severity: soft
+
+  DS-PLACEHOLDER:
+    description: Forbidden placeholder/debug copy is absent
+    default_severity: hard
+    default_forbidden:
+      - TODO
+      - Lorem
+      - Debug
+      - Placeholder
+
+  DS-PAYWALL-DISCLOSURE:
+    description: Paywall screens expose Restore, Terms, and Privacy when monetization is enabled
+    default_severity: hard
+    required_text:
+      - Restore
+      - Terms
+      - Privacy
+    screen_patterns:
+      - paywall
+      - subscription
+
+  DS-LINT-TOKENS:
+    description: SwiftUI sources use approved semantic tokens, routes, component dependencies, states, and accessibility identifiers
+    default_severity: hard
+
+  DS-GENERIC-UI:
+    description: Key screens complete two visual iterations and pass contract-aware generic SwiftUI evaluation
+    default_severity: hard
+
+  DS-MANIFEST-MISSING:
+    description: Required screenshot/state from manifest is absent
+    default_severity: soft
+    strict_severity: hard
+
+  DS-IMAGE-UNREADABLE:
+    description: Screenshot file exists but cannot be inspected
+    default_severity: hard
+
+  DS-SCREENSHOT-MISSING:
+    description: No screenshots found in configured directory
+    default_severity: hard
+    blocks_pipeline: true
+
+  DS-TEST-FAIL:
+    description: Configured build/test command failed
+    default_severity: hard
+    blocks_pipeline: true
+
+pipeline_order:
+  - design_contract
+  - design_lint
+  - generic_design_evaluation
+  - tests
+  - screenshot_collection
+  - inset_audit
+  - palette_audit
+  - ocr_semantic

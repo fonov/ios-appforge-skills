@@ -1,0 +1,51 @@
+version: 1
+skill: ios-app-review-fix
+stage: APP_STORE_READY
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: app_review.rejection
+    exists: true
+checklist:
+- id: REVIEW-REJECTION
+  text: App Review rejection or Resolution Center issue is captured
+  severity: required
+- id: REVIEW-PLAN
+  text: Scoped rejection fix plan or run report exists
+  severity: required
+- id: REVIEW-READBACK
+  text: App Store Connect readback after metadata/build changes is recorded
+  severity: required
+- id: REVIEW-APPROVAL
+  text: Reviewer replies and final resubmission remain approval-gated unless explicitly
+    delegated
+  severity: required
+checks:
+- id: REVIEW-STATUS
+  type: file_exists
+  path: docs/stage_status.yaml
+  on_missing: FIX_REQUIRED
+- id: REVIEW-READINESS
+  type: file_exists
+  path: docs/release_readiness_report.md
+  on_missing: FIX_REQUIRED
+- id: REVIEW-RUN-REPORT
+  type: file_glob
+  glob: docs/run_reports/**/*review*.md
+  on_missing: FIX_REQUIRED
+- id: REVIEW-METADATA-LEGAL
+  type: app_store_metadata_policy
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/stage_status.yaml
+- docs/release_readiness_report.md
+- docs/run_reports
+bypass_allowed_reasons:
+- app has no active App Review rejection

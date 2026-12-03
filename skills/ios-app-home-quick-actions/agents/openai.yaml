@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Home Quick Actions"
+  short_description: "Add Home Screen quick actions"
+  default_prompt: "Use $ios-app-home-quick-actions to add localized Home Screen quick actions and SwiftUI launch routing."

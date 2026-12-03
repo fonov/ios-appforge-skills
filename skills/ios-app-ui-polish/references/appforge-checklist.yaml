@@ -1,0 +1,35 @@
+version: 1
+skill: ios-app-ui-polish
+stage: POLISHED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: POLISH-DS
+  text: Approved v5 selected direction and app-owned UI kit are applied
+  severity: required
+- id: POLISH-SCREENSHOTS
+  text: Representative screenshots exist for deterministic QA
+  severity: required
+- id: POLISH-ISSUES
+  text: Layout, contrast, clipping, and overlap blockers are resolved or documented
+  severity: required
+checks:
+- id: POLISH-STATIC-QA
+  type: command
+  run: 'python3 scripts/screenshot_static_qa.py --screenshots-dir
+    screenshots/qa --output-report <report_json> --app-repo <app_root> --allow-any-size
+    --design-lint --audit-insets'
+  on_missing: FIX_REQUIRED
+evidence_files:
+- screenshots/qa
+- docs/SCREENSHOT_QA_REPORT.md
+bypass_allowed_reasons:
+- no release screenshots exist yet; polish gate deferred

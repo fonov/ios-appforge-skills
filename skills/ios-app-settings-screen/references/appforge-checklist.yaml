@@ -1,0 +1,43 @@
+version: 1
+skill: ios-app-settings-screen
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: true
+  manifest_conditions: []
+checklist:
+- id: SET-SOURCE
+  text: Settings screen source exists
+  severity: required
+- id: SET-SUBSCRIPTION
+  text: Truthful subscription/free state uses an approved accessible surface when
+    applicable
+  severity: required
+- id: SET-SUPPORT
+  text: Support, legal, permissions, restore/manage, and version destinations are
+    discoverable where applicable
+  severity: required
+- id: SET-DESIGN
+  text: Settings-related screens follow design_acceptance, navigation, accessibility,
+    safe-area, and state rules
+  severity: required
+checks:
+- id: SET-SOURCE
+  type: file_glob
+  glob: Modules/App/Sources/**/*.swift
+  on_missing: FIX_REQUIRED
+- id: SET-MANIFEST
+  type: file_exists
+  path: docs/app_manifest.yaml
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/app_manifest.yaml
+- docs/stage_status.yaml
+bypass_allowed_reasons:
+- skill is not applicable by documented product decision

@@ -1,0 +1,115 @@
+schema_version: 5
+
+app_stages:
+  - IDEA
+  - SOURCE_CAPTURED
+  - RESEARCHED
+  - BLUEPRINT_DRAFT
+  - BLUEPRINT_APPROVED
+  - MANIFEST_SYNCED
+  - SCAFFOLDED
+  - IMPLEMENTED
+  - VERIFIED
+  - GOLDEN_PATH_PASSED
+  - TESTFLIGHT_UPLOADED
+  - TESTFLIGHT_READY
+  - USER_QA_IN_PROGRESS
+  - QA_VERIFIED
+  - USER_ASSETS_READY
+  - APP_STORE_READY
+  - RELEASED
+
+stage_status_values:
+  - NOT_STARTED
+  - IN_PROGRESS
+  - NEEDS_REVIEW
+  - FIX_REQUIRED
+  - BLOCKED
+  - DONE
+  - VERIFIED
+  - SKIPPED
+
+gate_verdict_values:
+  - PASS
+  - FIX_REQUIRED
+  - BLOCKED
+  - SKIPPED
+  - BYPASSED
+  - USER_OWNED
+  - PASS_WITH_USER_OWNED_SCREENSHOTS
+  - UNVERIFIED
+  - MIGRATION_REQUIRED
+
+canonical_v5_artifacts:
+  source_of_truth: docs/app_blueprint_contract.yaml
+  derived_contracts:
+    - docs/app_blueprint.md
+    - docs/golden_path.yaml
+    - docs/theme-seed.json
+    - docs/theme-tokens.json
+    - docs/stage_status.yaml
+    - docs/app_manifest.yaml
+    - APPFORGE_CHECKLIST.yaml
+  generated_evidence:
+    - docs/blueprint_gate_report.json
+    - docs/golden_path.md
+    - docs/testflight_handoff_report.md
+    - docs/qa_fix_report.md
+    - docs/release_readiness_report.md
+    - reports/appforge-gates/
+    - fastlane/internal-testflight-summary.json
+  user_owned_release_assets:
+    - fastlane/screenshots/<locale>/
+    - Modules/App/Resources/Assets.xcassets/AppIcon.appiconset/
+
+stage_ledger_template:
+  schema_version: 5
+  app_id: ""
+  current_stage: BLUEPRINT_APPROVED
+  current_status: VERIFIED
+  updated_at: null
+  last_transition:
+    from: BLUEPRINT_DRAFT
+    to: BLUEPRINT_APPROVED
+    verdict: PASS
+    command: "validate docs/app_blueprint_contract.yaml"
+    evidence:
+      - docs/app_blueprint.md
+      - docs/app_blueprint_contract.yaml
+      - docs/golden_path.yaml
+  blockers: []
+  warnings: []
+
+root_checklist_stages:
+  - stage: RESEARCHED
+    skills: [ios-app-forge]
+  - stage: BLUEPRINT_READY
+    skills: [ios-app-blueprint-lite]
+  - stage: MANIFEST_SYNCED
+    skills: [ios-app-blueprint-lite]
+  - stage: IMPLEMENTED
+    skills:
+      - ios-app-build
+      - ios-app-onboarding-screen
+      - ios-app-paywall-screen
+      - ios-app-settings-screen
+      - ios-app-subscription-setup
+      - ios-app-local-notifications
+      - ios-app-home-quick-actions
+      - ios-app-growth-review-prompt
+  - stage: VERIFIED
+    skills: [ios-app-ui-polish, ui-break-test]
+  - stage: TESTFLIGHT_READY
+    skills: [ios-app-release]
+  - stage: QA_VERIFIED
+    skills: [ios-app-qa-fix]
+  - stage: APP_STORE_READY
+    skills: [ios-app-screenshot-generator, ios-app-release]
+  - stage: RELEASED
+    skills: [ios-app-release]
+
+applicability_rules:
+  - "ios-app-paywall-screen and ios-app-subscription-setup apply only when monetization requires in-app purchases/subscriptions."
+  - "ios-app-qa-fix applies only after TestFlight QA feedback exists."
+  - "ios-app-screenshot-prompts and ios-app-screenshot-generator are optional unless explicit asset generation is requested."
+  - "Unknown or missing evidence must remain UNVERIFIED."

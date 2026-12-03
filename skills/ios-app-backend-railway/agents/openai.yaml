@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS App Backend Railway"
+  short_description: "Build verified FastAPI backends for AppForge apps"
+  default_prompt: "Use $ios-app-backend-railway to build and verify this iOS app's FastAPI backend and Railway delivery contract."
+policy:
+  allow_implicit_invocation: true

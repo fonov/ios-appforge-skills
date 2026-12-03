@@ -1,0 +1,7 @@
+interface:
+  display_name: "iOS App Paywall Screen"
+  short_description: "Build StoreKit paywalls"
+  default_prompt: "Use $ios-app-paywall-screen to implement the approved v5 selected visual direction and paywall design_acceptance while enforcing StoreKit truth, legal access, accessibility, states, navigation, and iterative screenshot verification."
+
+policy:
+  allow_implicit_invocation: true

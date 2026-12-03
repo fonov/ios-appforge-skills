@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App UI Polish"
+  short_description: "Fix SwiftUI visual bugs from screenshots or videos"
+  default_prompt: "Use $ios-app-ui-polish to correct SwiftUI UI against the approved v5 selected visual direction and app-owned UI kit, require screenshot critique and improvement, and verify accessibility, safe areas, states, navigation, and simulator evidence."

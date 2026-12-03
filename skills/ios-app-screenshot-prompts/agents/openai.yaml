@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Screenshot Prompts"
+  short_description: "Create prompt-only App Store screenshot packs"
+  default_prompt: "Use $ios-app-screenshot-prompts to create a prompt-only App Store screenshot document for this app."

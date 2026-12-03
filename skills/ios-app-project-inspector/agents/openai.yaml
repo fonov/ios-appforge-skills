@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Project Inspector"
+  short_description: "Restore project checklist state"
+  default_prompt: "Use $ios-app-project-inspector to inspect this iOS app repository and recreate APPFORGE_CHECKLIST.yaml when it is missing or stale."

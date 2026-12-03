@@ -1,0 +1,142 @@
+schema_version: 5
+blueprint:
+  approved_by_user: false
+app:
+  name: ""
+  slug: ""
+  bundle_id: ""
+  minimum_ios: "17.0"
+  device_families: [iphone]
+  orientations: [portrait]
+product:
+  development_mode: appforge_native
+  promise: ""
+  primary_user: ""
+  core_job: ""
+  in_scope: []
+  out_of_scope: []
+monetization:
+  mode: free_no_iap
+  storekit_required: false
+  paywall_required: false
+legal:
+  privacy_policy_url: "https://yourdomain.com/privacy"
+  terms_of_use_url: "https://yourdomain.com/terms"
+  support_url: "https://yourdomain.com/"
+navigation:
+  root: home
+  routes: [home]
+screens:
+  - id: home
+    route: home
+    states: [loading, loaded, empty, error]
+    accessibility_ids: [home.root, home.primaryAction]
+    design_acceptance:
+      hierarchy: "Define the selected direction's screen-specific layout intent and reading order."
+      component_roles: [primary_action]
+      states: [loading, loaded, empty, error]
+      interactions: [activate_primary_action]
+      navigation_destinations: []
+      accessibility_ids: [home.root, home.primaryAction]
+      safe_area: respect_or_explicit_contract_exception
+      overflow: scroll_reflow_or_scale_without_clipping
+      visual_evidence: [light_loaded, dark_loaded, accessibility_text_size]
+design:
+  status: research_required
+  source_authority:
+    - explicit_user_decisions
+    - approved_visual_direction
+    - approved_references
+    - this_contract
+    - optional_appforge_examples
+  visual_research:
+    status: required
+    sources: []
+    category_patterns: []
+    non_copy_boundaries: []
+  directions: []
+  selected_direction:
+    id: null
+    approved_by_user: false
+    approved_at: null
+    rationale: null
+  identity:
+    principles: []
+    prohibited_patterns: []
+  palette:
+    light: {}
+    dark: {}
+  typography:
+    strategy: pending_visual_direction
+    roles: []
+  spacing:
+    density: pending_visual_direction
+    scale: []
+  surfaces:
+    strategy: pending_visual_direction
+    roles: []
+    radii: {}
+    elevation: pending_visual_direction
+  ui_kit:
+    strategy: native
+    recipes: {}
+  generic_risk:
+    status: pending
+    prohibited_patterns: []
+    mitigations: []
+    allowed_native_patterns: []
+  visual_iterations:
+    minimum_key_screen_iterations: 2
+    key_screens: []
+    evidence: {}
+    qualitative_review:
+      status: pending
+      reviewer: null
+  motion:
+    style: pending_visual_direction
+    reduce_motion_fallback: required
+  interactions:
+    feedback: semantic_and_state_specific
+    gestures: platform_coherent
+    loading: explicit
+    errors: recoverable
+  navigation:
+    conventions: platform_native_unless_approved_alternative
+    coherent_back_behavior: true
+  accessibility:
+    dynamic_type: required
+    contrast: WCAG_AA
+    voiceover: required
+    reduce_motion: required
+    minimum_touch_target: 44
+    safe_areas: required
+    overflow: scroll_or_reflow
+  verification:
+    required_states: [loading, loaded, empty, error]
+    appearances: [light, dark]
+    screenshot_contract: per_screen
+assets:
+  app_store_screenshots:
+    canonical_path: fastlane/screenshots
+capabilities:
+  permissions: []
+golden_path:
+  id: main_user_value
+approval_gates:
+  visual_research_required: true
+  three_directions_required: true
+  design_direction_user_approval_required: true
+  blueprint_approval_required: true
+  testflight_user_qa_required: true
+  release_approval_required: true
+delivery:
+  completion:
+    enabled_for: app_tasks
+    checks: []
+  testflight:
+    auto_enqueue: true
+    command: bundle exec fastlane ios upload_testflight_build
+  notifications:
+    alerts:
+      enabled: false
+      webhook_env: ALERT_WEBHOOK_URL

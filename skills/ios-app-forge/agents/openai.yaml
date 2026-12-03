@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS App Forge"
+  short_description: "Start new iOS apps from ideas, store links, or walkthrough videos"
+  default_prompt: "Use $ios-app-forge to research this app idea, competitor App Store URL, or narrated walkthrough video and prepare the full iOS AppForge pipeline."

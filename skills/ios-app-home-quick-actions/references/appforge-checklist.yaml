@@ -1,0 +1,38 @@
+version: 1
+skill: ios-app-home-quick-actions
+stage: IMPLEMENTED
+post_skill_gate:
+  strict_default: true
+  allow_user_owned: false
+  allowed_statuses:
+  - PASS
+  - SKIPPED
+  - BYPASSED
+applicability:
+  always: false
+  manifest_conditions:
+  - path: contracts.quick_actions
+    exists: true
+checklist:
+- id: HQA-PLAN
+  text: Quick actions are declared in manifest or growth hooks
+  severity: required
+- id: HQA-ROUTING
+  text: Launch routing handles app state safely
+  severity: required
+- id: HQA-LOCALIZED
+  text: Titles/subtitles are localized when needed
+  severity: recommended
+checks:
+- id: HQA-GROWTH
+  type: file_exists
+  path: docs/growth_hooks.yaml
+  on_missing: FIX_REQUIRED
+- id: HQA-SOURCE
+  type: file_glob
+  glob: Modules/**/Sources/**/*QuickAction*.swift
+  on_missing: FIX_REQUIRED
+evidence_files:
+- docs/growth_hooks.yaml
+bypass_allowed_reasons:
+- home screen quick actions are not useful for this app

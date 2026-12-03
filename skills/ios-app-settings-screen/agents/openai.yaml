@@ -1,0 +1,7 @@
+interface:
+  display_name: "iOS App Settings Screen"
+  short_description: "Build contract-driven iOS settings flows"
+  default_prompt: "Use $ios-app-settings-screen to implement the approved Settings/Profile/Support/About contracts and verify state, accessibility, navigation, and safe areas."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,18 @@
+{
+  "name": "fonov-ios-appforge",
+  "owner": {
+    "name": "Sergei Fonov",
+    "url": "https://fonovapplab.com"
+  },
+  "metadata": {
+    "description": "Production-tested iOS AppForge agent skills for SwiftUI, Tuist, StoreKit, Fastlane, UI craft, and App Store Connect releases.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ios-appforge",
+      "source": "./",
+      "description": "27 self-contained iOS & mobile agent skills covering discovery, blueprinting, SwiftUI build, UI polish, break-testing, StoreKit paywalls, localization, screenshots, subscriptions, and App Store release."
+    }
+  ]
+}
